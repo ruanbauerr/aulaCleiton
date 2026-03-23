@@ -1,36 +1,36 @@
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
-
+import { StatusBar } from "expo-status-bar";
+import { useState } from "react";
+import { Button, FlatList, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function App() {
 
-  const[contador, setContador] = useState(0);
+  const [nome, setNome] = useState(''); 
 
-  function diminuirContagem(){
-    if (contador > 0){
-    setContador(contador - 1);
-    }
-    
-  }
 
-return (
+
+  const minhaLista = [
+    { id: 1, nome: "João", cpf: '123.456.789-00' },
+    { id: 2, nome: "Maria", cpf:'987.654.321-00' },
+    { id: 3, nome: "Pedro", cpf: '111.222.333-44'},
+  ];
+  return (
     <View style={styles.container}>
-      <Text>Contador de valores: </Text>
-      
-      
-      <Text>{contador}</Text>
-      
-      <View style = {{flexDirection:'row', marginTop: 10, marginHorizontal: 30}}>
-      <Button 
-        title='Aumentar' onPress={() => setContador(contador + 1)} 
+      <Text>Meus contatos</Text>
+      <TextInput
+      placeholder="Digite seu nome"
+      value={nome}
+      onChangeText={setNome}
       />
-      <Button 
-        title='Diminuir' onPress={diminuirContagem} 
+
+
+
+
+      <FlatList 
+      data={minhaLista}
+      keyExtractor={item => item.id.toString()}
+      renderItem={({item}) => <Text>{item.nome}</Text>}
+
       />
-      </View>
-      
-      <StatusBar style="auto" />
     </View>
   );
 }
@@ -38,8 +38,8 @@ return (
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
